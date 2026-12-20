@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+qdrant_db/
+# TLS certificates and private keys
+certs/
+*.pyc
+*.pyo
+data/*
+!data/.gitkeep

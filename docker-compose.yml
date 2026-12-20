@@ -1,0 +1,23 @@
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: unless-stopped
+
+    ports:
+     - "127.0.0.1:6333:6333"
+
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY}
+      QDRANT__SERVICE__ENABLE_TLS: "true"
+      QDRANT__TLS__CERT: /qdrant/tls/cert.pem
+      QDRANT__TLS__KEY: /qdrant/tls/key.pem
+
+    volumes:
+      - qdrant-storage:/qdrant/storage
+      - ./certs:/qdrant/tls:ro
+
+volumes:
+  qdrant-storage:
+    external: true

@@ -1,0 +1,7 @@
+langchain-core
+langchain-google-genai
+langchain-text-splitters
+httpx
+pypdf
+docx2txt
+python-dotenv
