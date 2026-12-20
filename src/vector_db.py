@@ -1,5 +1,6 @@
 
 import os
+import ssl
 import httpx
 
 from dotenv import load_dotenv
@@ -24,10 +25,14 @@ def get_qdrant_client():
     if not api_key:
         raise ValueError("QDRANT_API_KEY is missing from .env")
 
+    ssl_context = ssl.create_default_context(
+    cafile=str(QDRANT_CA_CERT)
+)
+
     client = httpx.Client(
         base_url=QDRANT_URL,
         headers={"api-key": api_key},
-        verify=QDRANT_CA_CERT,
+        verify=ssl_context,
         timeout=30.0
     )
 
