@@ -1,10 +1,9 @@
-
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 
 from src.config import BASE_DIR, GENERATION_MODEL
-from src.retriever import get_relevant_documents
+from src.retriever import create_hybrid_retriever
 
 
 # Load environment variables
@@ -15,7 +14,8 @@ def generate_answer(query):
     """Generate an answer using retrieved document context."""
 
     # Step 1: Retrieve relevant documents
-    documents = get_relevant_documents(query, k=3)
+    hybrid_retriever = create_hybrid_retriever()
+    documents = hybrid_retriever.invoke(query)
 
     if not documents:
         return "I couldn't find relevant information in the uploaded documents."
